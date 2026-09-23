@@ -27,7 +27,7 @@ The score describes this repository snapshot, not who authored any individual li
 - **Dependency:** None; reducer behavior is self-contained.
 - **Target:** Unscheduled
 - **Type:** Correctness / state-machine invariant
-- **Evidence:** `src/App.tsx:377` dispatches only `CASH_OUT` when a player is broke or has exhausted their hands. `src/gameReducer.ts:496` changes status and enters `transition` but does not advance `currentPlayerIndex`. `src/App.tsx:133` and `src/gameReducer.ts:73` consequently send that same indexed player back to betting. The working two-action pattern is visible at `src/App.tsx:470`.
+- **Evidence:** `src/App.tsx:380-388` dispatches only `CASH_OUT` when a player is broke or has exhausted their hands. `src/gameReducer.ts:496-500` changes status and enters `transition` but does not advance `currentPlayerIndex`. `src/App.tsx:135`, `src/App.tsx:147-150`, and `src/gameReducer.ts:73-74` consequently send that same indexed player back to betting. The working two-action pattern is visible at `src/App.tsx:470-478`.
 - **Impact:** A completed or eliminated player can be presented as “Next Up” and receive another turn, making a group game's result and player order unreliable.
 - **Acceptance criteria:**
   - Every terminal path marks the current player finished and advances to the next eligible player atomically.
@@ -44,7 +44,7 @@ The score describes this repository snapshot, not who authored any individual li
 - **Dependency:** Agreement on one authoritative round-result calculation.
 - **Target:** Unscheduled
 - **Type:** Correctness / accounting presentation
-- **Evidence:** `src/gameReducer.ts:184` credits winning insurance to chips, while `src/App.tsx:361` and `src/App.tsx:453` calculate the displayed result from hand payout and an insurance-inclusive stake without applying the insurance payout. Insurance-aware intermediate values are calculated but unused.
+- **Evidence:** `src/gameReducer.ts:194-200` credits winning insurance to chips, while `src/App.tsx:362-368` and `src/App.tsx:453-455` calculate the displayed result from hand payout and an insurance-inclusive stake without applying the insurance payout. Insurance-aware intermediate values are calculated but unused.
 - **Impact:** A financially break-even hand can be displayed as a loss, undermining trust in the game's accounting even when the chip balance is correct.
 - **Acceptance criteria:**
   - The displayed net change equals ending chips minus starting chips for the round.
