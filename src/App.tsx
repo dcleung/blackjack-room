@@ -474,7 +474,6 @@ function BetweenView({ state, dispatch, player }: { state: GameState; dispatch: 
         <div className="between-chips">${player.chips.toLocaleString()}</div>
         <button className="btn btn-primary btn-large" onClick={() => {
           dispatch({ type: 'CASH_OUT' });
-          setTimeout(() => dispatch({ type: 'NEXT_PLAYER' }), 100);
         }}>
           Next Player
         </button>
@@ -489,7 +488,6 @@ function BetweenView({ state, dispatch, player }: { state: GameState; dispatch: 
         <div className="between-chips">${player.chips.toLocaleString()}</div>
         <button className="btn btn-primary btn-large" onClick={() => {
           dispatch({ type: 'CASH_OUT' });
-          setTimeout(() => dispatch({ type: 'NEXT_PLAYER' }), 100);
         }}>
           Finish Turn
         </button>
@@ -509,7 +507,6 @@ function BetweenView({ state, dispatch, player }: { state: GameState; dispatch: 
         </button>
         <button className="btn btn-danger btn-large" onClick={() => {
           dispatch({ type: 'CASH_OUT' });
-          setTimeout(() => dispatch({ type: 'NEXT_PLAYER' }), 100);
         }}>
           Cash Out
         </button>

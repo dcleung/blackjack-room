@@ -497,7 +497,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       const player = currentPlayer(state);
       const players = [...state.players];
       players[state.currentPlayerIndex] = { ...player, status: 'done', finalChips: player.chips };
-      return { ...state, players, turnPhase: 'transition' };
+      // The turn is over — hand off to the next player (or the leaderboard after the last one)
+      return gameReducer({ ...state, players, turnPhase: 'transition' }, { type: 'NEXT_PLAYER' });
     }
 
     case 'NEXT_PLAYER': {
