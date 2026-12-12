@@ -117,7 +117,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         return {
           ...s,
           deck,
-          players,
+          players: creditPayout(players, s.currentPlayerIndex, resolvedHand.payout),
           dealerHand: revealedDealer,
           playerHands: [resolvedHand],
           activeHandIndex: 0,
@@ -208,7 +208,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         }
         return {
           ...state,
-          players,
+          players: creditPayout(players, state.currentPlayerIndex, hand.payout),
           dealerHand: revealedDealer,
           playerHands: [hand],
           insuranceBet: insuranceAmt,
@@ -258,6 +258,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         }
         return {
           ...state,
+          players: creditPayout(state.players, state.currentPlayerIndex, hand.payout),
           dealerHand: revealedDealer,
           playerHands: [hand],
           insuranceOffered: false,
@@ -547,6 +548,14 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
 function currentPlayer(state: GameState): Player {
   return state.players[state.currentPlayerIndex];
+}
+
+// A hand that ends on the dealer's blackjack peek goes straight to the result
+// and never reaches resolveHands, so its payout (the bet on a push) is credited here.
+function creditPayout(players: Player[], index: number, payout: number): Player[] {
+  const credited = [...players];
+  credited[index] = { ...credited[index], chips: credited[index].chips + payout };
+  return credited;
 }
 
 function resolveHands(state: GameState): GameState {
